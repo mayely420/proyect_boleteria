@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirar Eventos</title>
+    <link rel="stylesheet" href="css/eventos.css">
+
+</head>
+<body>
+
+<h1>Mirar Eventos</h1>
+
+<table id="eventosTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Lugar</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Los eventos se cargarán aquí -->
+    </tbody>
+</table>
+
+<!-- Modal de detalles -->
+<div id="modalDetalles" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2 id="eventoNombre"></h2>
+        <p><strong>Fecha:</strong> <span id="eventoFecha"></span></p>
+        <p><strong>Lugar:</strong> <span id="eventoLugar"></span></p>
+        <p><strong>Descripción:</strong> <span id="eventoDescripcion"></span></p>
+        <p><strong>Artistas:</strong> <span id="eventoArtistas"></span></p>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:3000"; 

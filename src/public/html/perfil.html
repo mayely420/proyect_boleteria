@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil de Usuario</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/perfil.css">
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+    <div class="profile-header">
+        <h1>Mi Perfil</h1>
+    </div>
+
+    <div class="section-title">Información del Usuario</div>
+    <div class="info-group">
+        <span class="info-label">Nombre:</span>
+        <span class="info-value" id="nombreUsuario"></span>
+    </div>
+    <div class="info-group">
+        <span class="info-label">Email:</span>
+        <span class="info-value" id="emailUsuario"></span>
+    </div>
+    <div class="info-group">
+        <span class="info-label">Rol:</span>
+        <span class="info-value" id="rolUsuario"></span>
+    </div>
+
+    <div class="section-title">Editar Perfil</div>
+    <div class="form-group">
+        <label for="nuevoNombre">Nombre</label>
+        <input type="text" id="nuevoNombre">
+    </div>
+    <div class="form-group">
+        <label for="nuevoEmail">Email</label>
+        <input type="email" id="nuevoEmail">
+    </div>
+    <button class="btn" onclick="actualizarPerfil()">Guardar Cambios</button>
+</div>
+
+<script>
+    const API_URL = "http://localhost:3000"; // URL de tu backend
+    const token = localStorage.getItem("token"); // Suponiendo que guardas JWT en localStorage
+
+    async function cargarPerfil() {
+        try {
+            const response = await fetch(`${API_URL}/usuarios/perfil`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            const usuario = await response.json();
+
+            document.getElementById("nombreUsuario").textContent = usuario.nombre;
+            document.getElementById("emailUsuario").textContent = usuario.email;
+            document.getElementById("rolUsuario").textContent = usuario.rol;
+
+            document.getElementById("nuevoNombre").value = usuario.nombre;
+            document.getElementById("nuevoEmail").value = usuario.email;
+        } catch (error) {
+            console.error("Error al cargar el perfil:", error);
+        }
+    }
+
+    async function actualizarPerfil() {
+        const nuevoNombre = document.getElementById("nuevoNombre").value;
+        const nuevoEmail = document.getElementById("nuevoEmail").value;
+
+        try {
+            const response = await fetch(`${API_URL}/usuarios/actualizar`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ nombre: nuevoNombre, email: nuevoEmail })
+            });
+
+            const result = await response.json();
+            alert(result.message || "Perfil actualizado correctamente.");
+            cargarPerfil();
+        } catch (error) {
+            console.error("Error al actualizar perfil:", error);
+        }
+    }
+
+    window.onload = cargarPerfil;
+</script>
+
+</body>
+</html>

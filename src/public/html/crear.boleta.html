@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Boleta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🎫 Crear Boleta</h1></header>
+  <div class="container">
+    <select id="evento"></select>
+    <select id="localidad"></select>
+    <input id="boletas_disponibles" placeholder="Boletas Disponibles" type="number">
+    <input id="valor" placeholder="Valor" type="number">
+    <button onclick="crearBoleta()">Registrar Boleta</button>
+  </div>
+  <script src="boleteria.js"></script>
+  <script>cargarEventosYLocalidades();</script>
+</body>
+</html>

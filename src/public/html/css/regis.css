@@ -1,0 +1,28 @@
+:root{--bg:#f4f6fb;--card:#fff;--accent:#0b63a9}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:#222}
+header{background:var(--accent);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0}
+nav button{margin-left:8px;padding:8px 10px;border-radius:8px;border:none;background:#fff;color:var(--accent);cursor:pointer}
+main{max-width:980px;margin:18px auto;padding:0 12px}
+.card{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06);margin-bottom:12px}
+input{display:block;width:100%;padding:8px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+button{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer}
+.controls{display:flex;gap:8px;align-items:center}
+.controls input{flex:1}
+.event-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
+.small{
+    color:#666;
+    font-size:13px
+}
+.msg{
+    color:#b00020
+}
+
+#localidades .localidad{
+    padding:8px;
+    border-top:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center
+}
